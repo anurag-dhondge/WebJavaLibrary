@@ -1,22 +1,21 @@
 # 📚 LIBRARY MANAGEMENT SYSTEM
-
 ### A Modern REST API for Intelligent Library Inventory & Publisher Management
 
-\<p align="center">
-&#x20; \<strong>JAVA 21 · SPRING BOOT · SPRING DATA JPA · MYSQL\</strong>
-\</p>
+<p align="center">
+  <strong>JAVA 21 · SPRING BOOT · SPRING DATA JPA · MYSQL</strong>
+</p>
 
-\<p align="center">
-&#x20; A clean, structured and scalable backend application designed to simplify book inventory operations, publisher management, stock monitoring and dynamic price updates through RESTful APIs.
-\</p>
+<p align="center">
+  A clean, structured and scalable backend application designed to simplify book inventory operations, publisher management, stock monitoring and dynamic price updates through RESTful APIs.
+</p>
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge\&logo=openjdk\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/Spring_Boot-3.5.x-6DB33F?style=for-the-badge&logo=springboot&logoColor=white](https://img.shields.io/badge/Spring_Boot-3.5.x-6DB33F?style=for-the-badge\&logo=springboot\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/MySQL-8.0-4479A1?style=for-the-badge&logo=mysql&logoColor=white](https://img.shields.io/badge/MySQL-8.0-4479A1?style=for-the-badge\&logo=mysql\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/Maven-Build-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white](https://img.shields.io/badge/Maven-Build-C71A36?style=for-the-badge\&logo=apachemaven\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/REST-API-8A2BE2?style=for-the-badge](https://img.shields.io/badge/REST-API-8A2BE2?style=for-the-badge)" />
-\</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" />
+  <img src="https://img.shields.io/badge/Spring_Boot-3.5.x-6DB33F?style=for-the-badge&logo=springboot&logoColor=white" />
+  <img src="https://img.shields.io/badge/MySQL-8.0-4479A1?style=for-the-badge&logo=mysql&logoColor=white" />
+  <img src="https://img.shields.io/badge/Maven-Build-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white" />
+  <img src="https://img.shields.io/badge/REST-API-8A2BE2?style=for-the-badge" />
+</p>
 
 ---
 
@@ -28,28 +27,28 @@ The application follows a layered architecture that separates controllers, servi
 
 ### Core Capabilities
 
-| Capability             | Description                                            |
-| :--------------------- | :----------------------------------------------------- |
-| Publisher Discovery    | Retrieve publishers based on their country.            |
-| Book Registration      | Add books and associate them with existing publishers. |
-| Availability Filtering | Retrieve books by category where stock is available.   |
-| Inventory Cleanup      | Remove out-of-stock books for a specific publisher.    |
-| Dynamic Pricing        | Update book prices using PUT and PATCH endpoints.      |
+| Capability | Description |
+|:---|:---|
+| Publisher Discovery | Retrieve publishers based on their country. |
+| Book Registration | Add books and associate them with existing publishers. |
+| Availability Filtering | Retrieve books by category where stock is available. |
+| Inventory Cleanup | Remove out-of-stock books for a specific publisher. |
+| Dynamic Pricing | Update book prices using PUT and PATCH endpoints. |
 | Centralized Exceptions | Handle validation and application errors consistently. |
 
 ---
 
 ## ◈ 02. TECHNOLOGY STACK
 
-| Layer                   | Technology              |
-| :---------------------- | :---------------------- |
-| Programming Language    | Java 21                 |
-| Backend Framework       | Spring Boot 3.5.x       |
-| ORM                     | Hibernate               |
-| Data Access             | Spring Data JPA         |
-| Database                | MySQL 8                 |
-| Build Automation        | Maven                   |
-| API Testing             | Postman                 |
+| Layer | Technology |
+|:---|:---|
+| Programming Language | Java 21 |
+| Backend Framework | Spring Boot 3.5.x |
+| ORM | Hibernate |
+| Data Access | Spring Data JPA |
+| Database | MySQL 8 |
+| Build Automation | Maven |
+| API Testing | Postman |
 | Development Environment | Spring Tool Suite (STS) |
 
 ---
@@ -150,24 +149,24 @@ library-management/
 
 ### Publisher Table
 
-| Column  | Data Type | Description       |
-| :------ | :-------- | :---------------- |
-| id      | BIGINT    | Primary key       |
-| name    | VARCHAR   | Publisher name    |
-| country | VARCHAR   | Publisher country |
-| email   | VARCHAR   | Publisher email   |
+| Column | Data Type | Description |
+|:---|:---|:---|
+| id | BIGINT | Primary key |
+| name | VARCHAR | Publisher name |
+| country | VARCHAR | Publisher country |
+| email | VARCHAR | Publisher email |
 
 ### Book Table
 
-| Column         | Data Type     | Description     |
-| :------------- | :------------ | :-------------- |
-| id             | BIGINT        | Primary key     |
-| title          | VARCHAR       | Book title      |
-| author         | VARCHAR       | Book author     |
-| category       | VARCHAR       | Book category   |
-| price          | DECIMAL(10,2) | Book price      |
-| stock_quantity | INTEGER       | Available stock |
-| publisher_id   | BIGINT        | Foreign key     |
+| Column | Data Type | Description |
+|:---|:---|:---|
+| id | BIGINT | Primary key |
+| title | VARCHAR | Book title |
+| author | VARCHAR | Book author |
+| category | VARCHAR | Book category |
+| price | DECIMAL(10,2) | Book price |
+| stock_quantity | INTEGER | Available stock |
+| publisher_id | BIGINT | Foreign key |
 
 ### Entity Relationship
 
@@ -211,14 +210,14 @@ http://localhost:8080
 
 ### API Summary
 
-| HTTP Method | Endpoint                                           | Operation                  |
-| :---------: | :------------------------------------------------- | :------------------------- |
-|     GET     | `/publishers?country=India`                        | Find publishers by country |
-|     POST    | `/books`                                           | Register a new book        |
-|     GET     | `/books/available?category=Software%20Engineering` | Find available books       |
-|    DELETE   | `/publishers/{publisherId}/books/out-of-stock`     | Delete zero-stock books    |
-|     PUT     | `/publishers/{publisherId}/books/price`            | Update book price          |
-|    PATCH    | `/publishers/{publisherId}/books/price`            | Update book price          |
+| HTTP Method | Endpoint | Operation |
+|:---:|:---|:---|
+| GET | `/publishers?country=India` | Find publishers by country |
+| POST | `/books` | Register a new book |
+| GET | `/books/available?category=Software%20Engineering` | Find available books |
+| DELETE | `/publishers/{publisherId}/books/out-of-stock` | Delete zero-stock books |
+| PUT | `/publishers/{publisherId}/books/price` | Update book price |
+| PATCH | `/publishers/{publisherId}/books/price` | Update book price |
 
 ### 6.1 Publisher Discovery
 
@@ -318,24 +317,24 @@ The application uses Jakarta Bean Validation and centralized exception handling.
 
 ### Validation Rules
 
-| Field         | Validation                    |
-| :------------ | :---------------------------- |
-| title         | Must not be blank             |
-| author        | Must not be blank             |
-| category      | Must not be blank             |
-| price         | Must be greater than zero     |
-| stockQuantity | Must be zero or greater       |
-| publisherId   | Must be a positive identifier |
+| Field | Validation |
+|:---|:---|
+| title | Must not be blank |
+| author | Must not be blank |
+| category | Must not be blank |
+| price | Must be greater than zero |
+| stockQuantity | Must be zero or greater |
+| publisherId | Must be a positive identifier |
 
 ### HTTP Status Handling
 
-| Status Code | Meaning                               |
-| :---------: | :------------------------------------ |
-|     200     | Request completed successfully        |
-|     201     | Resource created successfully         |
-|     400     | Invalid request or validation failure |
-|     404     | Requested resource not found          |
-|     500     | Unexpected server error               |
+| Status Code | Meaning |
+|:---:|:---|
+| 200 | Request completed successfully |
+| 201 | Resource created successfully |
+| 400 | Invalid request or validation failure |
+| 404 | Requested resource not found |
+| 500 | Unexpected server error |
 
 Example Error Response:
 
@@ -433,18 +432,18 @@ The application uses Hibernate schema generation with `ddl-auto=update` for deve
 
 ## ◈ 10. ENGINEERING HIGHLIGHTS
 
-| Concept                | Implementation                    |
-| :--------------------- | :-------------------------------- |
-| Layered Architecture   | Controller → Service → Repository |
-| ORM                    | Hibernate                         |
-| Entity Relationship    | Unidirectional Many-to-One        |
-| DTO Pattern            | Request and Response DTOs         |
-| Validation             | Jakarta Bean Validation           |
-| Exception Handling     | `@RestControllerAdvice`           |
-| Transaction Management | `@Transactional`                  |
-| Price Precision        | `BigDecimal`                      |
-| Data Access            | Spring Data JPA                   |
-| Database               | MySQL                             |
+| Concept | Implementation |
+|:---|:---|
+| Layered Architecture | Controller → Service → Repository |
+| ORM | Hibernate |
+| Entity Relationship | Unidirectional Many-to-One |
+| DTO Pattern | Request and Response DTOs |
+| Validation | Jakarta Bean Validation |
+| Exception Handling | `@RestControllerAdvice` |
+| Transaction Management | `@Transactional` |
+| Price Precision | `BigDecimal` |
+| Data Access | Spring Data JPA |
+| Database | MySQL |
 
 ---
 
@@ -462,12 +461,19 @@ The application uses Hibernate schema generation with `ddl-auto=update` for deve
 
 ## ◈ 12. AUTHOR
 
-\<p align="center">   \<strong>ANURAG DHONDGE\</strong>\<br/>   Java Backend Developer | AI & Machine Learning Engineer   \<br/>\<br/>   \<a href="[https://github.com/anurag-dhondge](https://github.com/anurag-dhondge)">GitHub\</a>   \&nbsp; • \&nbsp;   \<a href="[https://linkedin.com/in/anuragd2004](https://linkedin.com/in/anuragd2004)">LinkedIn\</a> \</p>
+<p align="center">
+  <strong>ANURAG DHONDGE</strong><br/>
+  Java Backend Developer | AI & Machine Learning Engineer
+  <br/><br/>
+  <a href="https://github.com/anurag-dhondge">GitHub</a>
+  &nbsp; • &nbsp;
+  <a href="https://linkedin.com/in/anuragd2004">LinkedIn</a>
+</p>
 
 ---
 
-\<p align="center">
-&#x20; \<strong>BUILT WITH JAVA & SPRING BOOT\</strong>
-&#x20; \<br/>
-&#x20; \<sub>Clean Architecture. Reliable APIs. Structured Engineering.\</sub>
-\</p>
+<p align="center">
+  <strong>BUILT WITH JAVA & SPRING BOOT</strong>
+  <br/>
+  <sub>Clean Architecture. Reliable APIs. Structured Engineering.</sub>
+</p>
